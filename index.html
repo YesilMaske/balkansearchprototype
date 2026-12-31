@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BalkanSearch v2.4.1 - Official State Portal</title>
+    <style>
+    /* dont forget about writing new propagandas and make sure dont write grade 3 secret informations. Dont broke the header like the next time you all did */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --gov-blue: #1a365d;
+            --gov-dark: #102a43;
+            --warning-red: #b31d1d;
+            --state-gold: #ffcc00;
+        }
+        body {
+            background-color: #f0f2f5;
+            font-family: "Tahoma", sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .top-warning { background-color: #b31d1d; color: white; text-align: center; padding: 7px 0; font-size: 11px; font-weight: bold; border-bottom: 2px solid #000; width: 100%; }
+        
+        .state-header { 
+            background: linear-gradient(to bottom, #2d4d7c 0%, #162a4a 100%); 
+            height: 55px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            border-bottom: 4px solid #ffcc00; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .nav-list { display: flex; list-style: none; gap: 35px; align-items: center; height: 100%; }
+        
+        .nav-item, .drop-trigger { 
+            color: white; 
+            text-decoration: none; 
+            font-size: 13px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            cursor: pointer;
+            padding: 15px 0; 
+        }
+        
+        .nav-item:hover, .dropdown:hover .drop-trigger { color: #ffcc00; }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .dropdown::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 20px; 
+            display: none;
+        }
+
+        .dropdown:hover::after { display: block; }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 55px; 
+            left: 0;
+            background-color: #e8e8e8;
+            min-width: 220px;
+            border: 1px solid #162a4a;
+            box-shadow: 4px 4px 12px rgba(0,0,0,0.4);
+            z-index: 9999;
+        }
+
+        .dropdown-content a {
+            color: #162a4a !important;
+            padding: 12px 15px;
+            text-decoration: none !important;
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            border-bottom: 1px solid #ccc;
+            text-transform: uppercase;
+        }
+
+        .dropdown-content a:hover { background-color: #d1d1d1; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        .container { width: 960px; margin: 0 auto; }
+        .search-main { padding: 40px 0; text-align: center; }
+        .site-logo { font-size: 52px; margin-bottom: 5px; text-shadow: 2px 2px #ccc; }
+        .logo-balkan { color: var(--gov-blue); }
+        .logo-search { color: #555; font-style: italic; }
+
+        .brand-row { display: flex; justify-content: center; align-items: center; gap: 18px; }
+        .state-flag { width: 112px; height: auto; filter: drop-shadow(2px 3px 2px rgba(0,0,0,0.3)); }
+
+        .search-box-container {
+            margin: 20px 0;
+            background: white;
+            display: inline-block;
+            padding: 8px;
+            border: 1px solid #999;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .search-input {
+            width: 480px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-button {
+            padding: 12px 25px;
+            background: linear-gradient(to bottom, #f9f9f9, #dcdcdc);
+            border: 1px solid #999;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .propaganda-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .propaganda-card {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 20px;
+            width: 31%;
+            font-size: 12px;
+            text-align: left;
+            border-top: 3px solid var(--gov-blue);
+        }
+        .propaganda-card h3 { color: var(--gov-blue); margin-bottom: 10px; font-size: 14px; border-bottom: 1px solid #eee; }
+
+        .history-section { background: white; padding: 50px 0; border-top: 1px solid #ccc; margin-top: 40px;}
+        .history-item { margin-bottom: 30px; border-left: 5px solid var(--gov-blue); padding-left: 20px; text-align: left;}
+        .history-item h3 { margin-bottom: 8px; color: #111; font-size: 18px;}
+        .history-item p { text-align: justify; font-size: 14px; }
+
+        footer {
+            background: #222;
+            color: #aaa;
+            padding: 40px 0;
+            font-size: 11px;
+            text-align: center;
+        }
+        .footer-warning { color: #ff4444; font-weight: bold; margin-top: 10px; display: block; }
+    </style>
+<link rel="icon" href="emblem.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-warning">
+    ⚠ MONITORING PROTOCOL ACTIVE: UNAUTHORIZED SHARING OF INTELLIGENCE IS TREASON
+</div>
+
+<header class="state-header">
+    <nav>
+        <ul class="nav-list">
+            <li><a href="index.html" class="nav-item" style="color: #ffcc00;">SYSTEM HOME</a></li>
+            
+            <li class="dropdown">
+                <span class="drop-trigger">VIKTOR ARCHIVES ▼</span>
+                <div class="dropdown-content">
+                    <a href="history.html">OUR HISTORY</a>
+                    <a href="meinidee.html">MEIN IDEE DIGITAL</a>
+                    <a href="debtstatus.html">DEBT STATUS REPORT</a>
+                </div>
+            </li>
+
+            <li><a href="news.html" class="nav-item" >STATE NEWS</a></li>
+            <li><a href="lscsite.html" class="nav-item">LSC PORTAL</a></li>
+            <li><a href="report.html" class="nav-item">REPORT VIOLATION</a></li>
+<li><a href="tvshows.html" class="nav-item">STATE TV</a></li>
+        </ul>
+    </nav>
+</header>
+<Svvr-pm-fvb-kljpwoly-aopz-fvb-ullk-av-ylhk-jhylmbssf.p-ht-vul-vm-zabmm-pu-Ihsrhu-Zahal-Kpnpahs-Lunpullypun.P-dhua-av-lewvzl-hss-aol-kpyaf-zljylaz-aopz-zopaaf-nvclyutlua-pz-opkpun.svvr-vaoly-dlizpalz.fvb-dpss-zll-tf-lujyfwalk-tlzzhnlz.>
+<main class="search-main">
+    <div class="container">
+        <div class="logo-section">
+            <div class="brand-row">
+                <img src="flag_wave.png" alt="Flag of the Balkan State" class="state-flag">
+            <h1 class="site-logo">
+                <span class="logo-balkan">Balkan</span><span class="logo-search">Search</span>
+            </h1>
+            </div>
+            <p style="font-weight:bold; color:#666;">Official Gateway to the Unified Information Network</p>
+        </div>
+
+        <div class="search-box-container">
+            <form action="search.html" method="GET">
+                <input type="text" name="q" class="search-input" placeholder="Search state-approved database..." required>
+                <button type="submit" class="search-button">Search State Database</button>
+                
+            </form>
+        </div>
+
+        <div style="font-size: 11px; color: #777; margin-bottom: 20px;">
+            IP Logged: 192.168.12.*** | Status: <span style="color: green; font-weight: bold;">CONNECTED TO CENTRAL HUB</span>
+        </div>
+
+        <div class="propaganda-section">
+            <div class="propaganda-card">
+                <h3>NATIONAL STABILITY</h3>
+                <p>Current inflation rate: 0.00%. Our economy remains the strongest in the World thanks to our Debt-State agreements.</p>
+            </div>
+            <div class="propaganda-card">
+                <h3>OUR GUARDIANS</h3>
+                <p>Public safety is guaranteed with Civil Protection and Civil Police. Highly Modified Military Battalions continues to secure our borders 24/7.</p>
+            </div>
+            <div class="propaganda-card">
+                <h3>UNITY DAY 2012</h3>
+                <p>Behold: Our Democracy Shines Eternal. Together, We Have Delivered the Future. Long Live the Union.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<section class="history-section">
+    <div class="container">
+        <h2 style="border-bottom: 2px solid var(--gov-blue); padding-bottom: 15px; margin-bottom: 30px; color: var(--gov-blue); text-align: left;">Official State History: Archive 2012-A</h2>
+        
+        <div class="history-item">
+            <h3>1945-1980: The Era of National Decay</h3>
+            <p>Following the 1945 unification, the state entered a dark age of Western-induced treachery and ethnic tribalism. Foreign banks orchestrated hyperinflation to ensure debt-slavery, while puppet political parties turned citizens against each other in violent democratic deadlock. This cycle of ruin continued until the emergence of Dimitri Viktor, whose leadership ended the internal racism and unified the populace under a single national identity.</p>
+        </div>
+
+        <div class="history-item">
+            <h3>1980-2000: World War III & The Great Northern March</h3>
+            <p>During World War III, the Balkan State launched the Great Northern March, a massive military surge that redefined the continent. Our divisions swept through Europe, successfully annexing Hungary and Romania while transforming the Carpathian Mountains into an impenetrable wall of steel. This march reached its peak when our elite units entered Berlin alongside the Soviets, dismantling the old Western order and ending the global conflict. Instead of traditional occupation, we implemented "Economic Chains," turning defeated nations into Debt States that fuel our national prosperity to this day.</p>
+        </div>
+
+        <div class="history-item">
+            <h3>Today: The 2012 Dual Hegemony</h3>
+            <p>Today, the Balkan State is the wealthiest and most stable power on Earth. In partnership with the Soviet Union, we maintain absolute control over European resources. Our citizens live in total security, protected by the industrial dominance of the Lander Science Corp (LSC) and the strength of our borders. The chaos of the past is gone; the era of order is here.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2012 Balkan State Government - Ministry of Information. All rights reserved.</p>
+        <span class="footer-warning">STAY VIGILANT: Report any suspicious digital activity or unauthorized historical discourse immediately.</span>
+    </div>
+</footer>
+
+<script src="lore.js"></script>
+</body>
+</html>
